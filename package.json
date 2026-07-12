@@ -1,0 +1,8 @@
+{
+  "name": "fighter-arena-starter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "node console-demo.js"
+  }
+}

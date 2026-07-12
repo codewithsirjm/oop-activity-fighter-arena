@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fighter Arena — OOP Capstone Starter</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="hud">
+    <div class="player-panel p1-panel">
+      <span class="player-label">P1 · Melee</span>
+      <div class="health-track"><div id="p1-health" class="health-fill"></div></div>
+      <span id="p1-hp-text" class="hp-text">100 HP</span>
+    </div>
+    <div class="center-panel">
+      <h1>Fighter Arena</h1>
+      <p id="status-text">Fight!</p>
+    </div>
+    <div class="player-panel p2-panel">
+      <span class="player-label">P2 · Ranged</span>
+      <div class="health-track"><div id="p2-health" class="health-fill"></div></div>
+      <span id="p2-hp-text" class="hp-text">100 HP</span>
+    </div>
+  </header>
+
+  <main id="arena" class="arena">
+    <div id="fighter-p1" class="fighter attack-melee">
+      <img src="images/melee-fighter.png" alt="Player 1 — Melee fighter">
+    </div>
+    <div id="fighter-p2" class="fighter attack-ranged">
+      <img src="images/ranged-fighter.png" alt="Player 2 — Ranged fighter">
+    </div>
+  </main>
+
+  <footer class="controls-hint">
+    P1: A/D move · F attack &nbsp;|&nbsp; P2: ←/→ move · L attack &nbsp;|&nbsp; R restart
+  </footer>
+
+  <div id="overlay" class="overlay hidden">
+    <p id="overlay-text"></p>
+    <button id="restart-btn" type="button">Play again</button>
+  </div>
+
+  <!-- Load in order — no dev server needed; double-click index.html works -->
+  <script src="js/entity.js"></script>
+  <script src="js/fighter.js"></script>
+  <script src="js/melee-fighter.js"></script>
+  <script src="js/ranged-fighter.js"></script>
+  <script src="js/arena.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

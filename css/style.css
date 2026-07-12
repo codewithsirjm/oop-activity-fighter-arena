@@ -1,0 +1,167 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 16px;
+  padding: 16px 24px;
+  background: #1e293b;
+  border-bottom: 1px solid #334155;
+}
+
+.player-panel { display: flex; flex-direction: column; gap: 6px; }
+.p2-panel { align-items: flex-end; text-align: right; }
+
+.player-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.health-track {
+  width: 100%;
+  max-width: 280px;
+  height: 14px;
+  background: #334155;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.health-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+  transition: width 0.2s ease;
+}
+
+.p2-panel .health-fill {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+}
+
+.hp-text { font-size: 13px; font-weight: 600; }
+
+.center-panel { text-align: center; }
+.center-panel h1 { font-size: 1.1rem; margin-bottom: 4px; }
+#status-text { font-size: 0.85rem; color: #94a3b8; }
+
+.arena {
+  position: relative;
+  flex: 1;
+  min-height: 360px;
+  margin: 24px;
+  background: linear-gradient(#1e293b 60%, #334155 60%);
+  border: 2px solid #475569;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.fighter {
+  position: absolute;
+  top: 0;
+  width: 72px;
+  height: 96px;
+  transform-origin: center bottom;
+  transition: left 0.05s linear, filter 0.15s;
+}
+
+.fighter img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  image-rendering: pixelated;
+  pointer-events: none;
+  user-select: none;
+}
+
+#fighter-p1 {
+  filter: drop-shadow(0 4px 6px rgba(249, 115, 22, 0.35));
+}
+
+#fighter-p2 {
+  filter: drop-shadow(0 4px 6px rgba(56, 189, 248, 0.35));
+}
+
+.fighter.attack-melee.attacking img {
+  animation: melee-lunge 0.2s ease-out;
+}
+
+.fighter.attack-ranged.attacking img {
+  animation: ranged-shoot 0.22s ease-out;
+}
+
+.fighter.hit img {
+  animation: hit-shake 0.25s ease-out;
+  filter: brightness(1.5) saturate(1.6);
+}
+
+@keyframes melee-lunge {
+  0% { transform: translateX(0) scale(1); }
+  35% { transform: translateX(14px) scale(1.06); }
+  100% { transform: translateX(0) scale(1); }
+}
+
+@keyframes ranged-shoot {
+  0% { transform: scale(1); }
+  25% { transform: scale(0.94) translateY(3px); }
+  55% { transform: scale(1.08) translateY(-5px); }
+  100% { transform: scale(1); }
+}
+
+@keyframes hit-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.controls-hint {
+  text-align: center;
+  padding: 12px;
+  font-size: 12px;
+  color: #64748b;
+  border-top: 1px solid #334155;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.overlay.hidden { display: none; }
+
+#overlay-text {
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+#restart-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #22d3ee;
+  color: #0f172a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#restart-btn:hover { filter: brightness(1.1); }
