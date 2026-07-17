@@ -5,7 +5,7 @@
  * Uncomment this whole class block.
  */
 
-/*
+
 class Fighter extends Entity {
   #health = 100;
   #attackCooldownUntil = 0;
@@ -71,4 +71,4 @@ class Fighter extends Entity {
 }
 
 globalThis.Fighter = Fighter;
-*/
+

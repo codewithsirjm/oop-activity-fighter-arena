@@ -5,7 +5,7 @@
  * Uncomment this class to enable ranged behavior.
  */
 
-/*
+
 class RangedFighter extends Fighter {
   constructor(name, x, controls) {
     super(name, x, '#38bdf8', controls, { speed: 5 });
@@ -29,4 +29,4 @@ class RangedFighter extends Fighter {
 }
 
 globalThis.RangedFighter = RangedFighter;
-*/
+

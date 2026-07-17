@@ -5,7 +5,7 @@
  * Uncomment this class to enable melee behavior.
  */
 
-/*
+
 class MeleeFighter extends Fighter {
   constructor(name, x, controls) {
     super(name, x, '#f97316', controls, { speed: 6 });
@@ -29,4 +29,4 @@ class MeleeFighter extends Fighter {
 }
 
 globalThis.MeleeFighter = MeleeFighter;
-*/
+

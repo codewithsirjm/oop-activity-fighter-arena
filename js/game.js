@@ -5,7 +5,7 @@
  * Uncomment when STEP 1-4 are enabled.
  */
 
-/*
+
 class Game {
   #player1;
   #player2;
@@ -77,4 +77,4 @@ class Game {
 }
 
 globalThis.Game = Game;
-*/
+

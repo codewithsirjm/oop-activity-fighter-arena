@@ -5,7 +5,7 @@
  * Then refresh the browser.
  */
 
-/*
+
 class Entity {
   constructor(x, y, width = 72, height = 96) {
     this.position = { x, y };
@@ -19,4 +19,4 @@ class Entity {
 }
 
 globalThis.Entity = Entity;
-*/
+
