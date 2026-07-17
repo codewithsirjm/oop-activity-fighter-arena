@@ -1,3 +1,11 @@
+/*
+ * arena.js — STEP 4
+ *
+ * Arena handles floor and x-boundary clamping.
+ * Uncomment after fighter classes.
+ */
+
+/*
 class Arena {
   constructor(width, floorOffset = 0.4) {
     this.width = width;
@@ -16,3 +24,4 @@ class Arena {
 }
 
 globalThis.Arena = Arena;
+*/

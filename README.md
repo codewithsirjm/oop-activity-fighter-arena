@@ -1,37 +1,46 @@
-# Fighter Arena — Student Starter
+# Fighter Arena — Student Starter (Guided OOP Mode)
 
-A minimal 2-player versus game skeleton for the PF 101 OOP capstone.
+This version is prepared for class discussion where you **uncomment classes one by one**.
 
 ## How to run
 
-### Browser (full game)
-
 1. Open this folder in VS Code
-2. **Double-click `index.html`** — or right-click → Open with Live Server / your browser
-3. Play:
-   - **Player 1 (Melee):** A / D move · F attack
-   - **Player 2 (Ranged):** ← / → move · L attack
-   - **R** restart match
+2. Double-click `index.html`
+3. You will first see an overlay telling which classes are still commented out
 
-No dev server required. Scripts load in order with regular `<script>` tags (not ES modules).
+## Enable order (important)
 
-### Console (midterm demo)
+Uncomment the full class block in this order:
 
-```bash
-npm run demo
-```
+1. `js/entity.js`  → `Entity`
+2. `js/fighter.js` → `Fighter`
+3. `js/melee-fighter.js` → `MeleeFighter`
+4. `js/ranged-fighter.js` → `RangedFighter`
+5. `js/arena.js` → `Arena`
+6. `js/game.js` → `Game`
 
-## Project structure
+After each step: save file and refresh browser.
+
+Once all are uncommented, the game becomes playable:
+- P1: A / D move, F attack
+- P2: Left / Right move, L attack
+- R restart
+
+## Why this format
+
+- Students see one class at a time
+- Easier to explain properties and methods in sequence
+- Prevents rushing into full code without understanding
+
+## Files
 
 ```
 student-starter/
-├── index.html          ← open this in a browser
-├── console-demo.js     ← midterm console test (Node)
+├── index.html
+├── console-demo.js
 ├── css/style.css
-├── images/             ← character art (one PNG each)
-│   ├── melee-fighter.png   ← Fantasy Warrior idle frame
-│   └── ranged-fighter.png  ← Martial Hero idle frame
-└── js/                 ← one class per file, loaded in order
+├── images/
+└── js/
     ├── entity.js
     ├── fighter.js
     ├── melee-fighter.js
@@ -39,43 +48,5 @@ student-starter/
     ├── arena.js
     ├── game.js
     ├── ui.js
-    └── main.js         ← must be last
+    └── main.js
 ```
-
-**Important:** If you add a new `.js` file, add a `<script>` tag in `index.html` in the right order (base classes before subclasses, `main.js` last).
-
-## OOP pillars in this starter
-
-| Class | Pillar |
-|---|---|
-| `Entity` | Classes & objects |
-| `Fighter` | Encapsulation (`#health`, `#attackCooldownUntil`) |
-| `MeleeFighter` / `RangedFighter` | Inheritance + polymorphism (`attack()`) — each has its own `spritePath` |
-| `Game` | Composition — owns fighters and arena |
-
-## Character images
-
-Each fighter subclass sets a `spritePath` (e.g. `images/melee-fighter.png`). The HTML `<img>` tag shows the art; `ui.js` moves the div and flips the character when `fighter.facing` changes.
-
-These PNGs are **one idle frame** cut from the Canvas Fighters Arena sprite sheets — not the full animated sheet. Students only swap image files. Full sprite-sheet animation (frame-by-frame) is a stretch goal later, not required for the starter.
-
-## Attack & hit animations
-
-When the player presses attack, `beginAttackAttempt(now)` runs first — that plays the swing/shoot animation and starts cooldown. Damage only applies if the opponent is in range. When hit, `takeDamage()` calls `playHit(now)`. Each frame, `ui.js` toggles CSS classes (`attacking`, `hit`); the motion lives in `style.css` (`@keyframes`). No animation libraries needed.
-
-## Your job this term
-
-This starter **runs**, but it is not a final submission. You must:
-
-1. Push the project to **your own** GitHub repo
-2. Add features from `../capstone-brief-fighter-arena.md` (jump, polish, etc.)
-3. Make meaningful **commits** each week
-4. Customize fighters, styling, and UI
-5. Write your own README with OOP design notes
-
-## Controls reference
-
-| Player | Left | Right | Attack |
-|---|---|---|---|
-| P1 | A | D | F |
-| P2 | ← | → | L |

@@ -16,42 +16,66 @@ const ui = initUI({
   fighterP2: document.getElementById('fighter-p2'),
 });
 
-let game = createGame();
+const REQUIRED_CLASSES = [
+  'Entity',
+  'Fighter',
+  'MeleeFighter',
+  'RangedFighter',
+  'Arena',
+  'Game',
+];
 
-document.addEventListener('keydown', (e) => {
-  keys[e.code] = true;
-
-  if (e.code === 'KeyR') restart();
-
-  const now = performance.now();
-  const p1 = game.getPlayer1();
-  const p2 = game.getPlayer2();
-
-  if (e.code === p1.controls.attack) game.handleAttack(p1, p2, now);
-  if (e.code === p2.controls.attack) game.handleAttack(p2, p1, now);
-});
-
-document.addEventListener('keyup', (e) => {
-  keys[e.code] = false;
-});
-
-document.getElementById('restart-btn').addEventListener('click', restart);
-
-function createGame() {
-  const p1 = new MeleeFighter('Player 1', 80, P1_CONTROLS);
-  const p2 = new RangedFighter('Player 2', arenaEl.clientWidth - 140, P2_CONTROLS);
-  const arena = new Arena(arenaEl.clientWidth);
-  return new Game(p1, p2, arena);
+function missingClassSteps() {
+  return REQUIRED_CLASSES.filter((name) => typeof globalThis[name] !== 'function');
 }
 
-function restart() {
-  game = createGame();
-}
+const missing = missingClassSteps();
 
-function loop() {
-  game.updateMovement(keys, arenaEl.clientWidth, arenaEl.clientHeight);
-  ui.update(game);
-  requestAnimationFrame(loop);
-}
+if (missing.length > 0) {
+  const status = document.getElementById('status-text');
+  const overlay = document.getElementById('overlay');
+  const overlayText = document.getElementById('overlay-text');
+  status.textContent = 'Class-by-class mode';
+  overlayText.textContent = 'Uncomment OOP STEP files first: ' + missing.join(', ');
+  overlay.classList.remove('hidden');
+} else {
+  let game = createGame();
 
-loop();
+  document.addEventListener('keydown', (e) => {
+    keys[e.code] = true;
+
+    if (e.code === 'KeyR') restart();
+
+    const now = performance.now();
+    const p1 = game.getPlayer1();
+    const p2 = game.getPlayer2();
+
+    if (e.code === p1.controls.attack) game.handleAttack(p1, p2, now);
+    if (e.code === p2.controls.attack) game.handleAttack(p2, p1, now);
+  });
+
+  document.addEventListener('keyup', (e) => {
+    keys[e.code] = false;
+  });
+
+  document.getElementById('restart-btn').addEventListener('click', restart);
+
+  function createGame() {
+    const p1 = new MeleeFighter('Player 1', 80, P1_CONTROLS);
+    const p2 = new RangedFighter('Player 2', arenaEl.clientWidth - 140, P2_CONTROLS);
+    const arena = new Arena(arenaEl.clientWidth);
+    return new Game(p1, p2, arena);
+  }
+
+  function restart() {
+    game = createGame();
+  }
+
+  function loop() {
+    game.updateMovement(keys, arenaEl.clientWidth, arenaEl.clientHeight);
+    ui.update(game);
+    requestAnimationFrame(loop);
+  }
+
+  loop();
+}

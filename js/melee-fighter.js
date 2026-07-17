@@ -1,3 +1,11 @@
+/*
+ * melee-fighter.js — STEP 3A
+ *
+ * Requires STEP 1 + STEP 2 first.
+ * Uncomment this class to enable melee behavior.
+ */
+
+/*
 class MeleeFighter extends Fighter {
   constructor(name, x, controls) {
     super(name, x, '#f97316', controls, { speed: 6 });
@@ -21,3 +29,4 @@ class MeleeFighter extends Fighter {
 }
 
 globalThis.MeleeFighter = MeleeFighter;
+*/
