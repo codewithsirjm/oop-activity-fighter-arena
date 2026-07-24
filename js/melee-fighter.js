@@ -10,6 +10,7 @@ class MeleeFighter extends Fighter {
   constructor(name, x, controls) {
     super(name, x, '#f97316', controls, { speed: 6 });
     this.spritePath = 'images/melee-fighter.png';
+    this.attackStyle = 'melee';
     this.attackRange = 70;
     this.attackDamage = 15;
   }

@@ -32,14 +32,22 @@ Once all are uncommented, the game becomes playable:
 - Easier to explain properties and methods in sequence
 - Prevents rushing into full code without understanding
 
+## Next activity
+
+After the game runs, open **[ACTIVITY-add-characters.md](./ACTIVITY-add-characters.md)** — students create OOP character classes (Warrior, Witch, Dragon, etc.) using the sprites in `images/characters/`.
+
 ## Files
 
 ```
 student-starter/
 ├── index.html
+├── ACTIVITY-add-characters.md
 ├── console-demo.js
 ├── css/style.css
 ├── images/
+│   ├── melee-fighter.png
+│   ├── ranged-fighter.png
+│   └── characters/          ← warrior, witch, knight, …
 └── js/
     ├── entity.js
     ├── fighter.js

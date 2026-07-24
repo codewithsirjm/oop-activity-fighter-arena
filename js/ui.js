@@ -36,6 +36,20 @@ function placeFighter(el, fighter) {
   el.style.left = `${fighter.position.x}px`;
   el.style.top = `${fighter.position.y}px`;
   el.style.transform = fighter.facing === -1 ? 'scaleX(-1)' : 'scaleX(1)';
+
+  const img = el.querySelector('img');
+  if (img && fighter.spritePath && img.getAttribute('src') !== fighter.spritePath) {
+    img.src = fighter.spritePath;
+    img.alt = fighter.name;
+  }
+
+  if (fighter.attackStyle === 'ranged') {
+    el.classList.add('attack-ranged');
+    el.classList.remove('attack-melee');
+  } else if (fighter.attackStyle === 'melee') {
+    el.classList.add('attack-melee');
+    el.classList.remove('attack-ranged');
+  }
 }
 
 function setAnimClass(el, fighter, now) {

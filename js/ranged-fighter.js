@@ -10,6 +10,7 @@ class RangedFighter extends Fighter {
   constructor(name, x, controls) {
     super(name, x, '#38bdf8', controls, { speed: 5 });
     this.spritePath = 'images/ranged-fighter.png';
+    this.attackStyle = 'ranged';
     this.attackRange = 130;
     this.attackDamage = 10;
   }
