@@ -17,6 +17,7 @@ class Fighter extends Entity {
     this.controls = controls;
     this.speed = options.speed ?? 6;
     this.facing = 1;
+    this.artFacing = options.artFacing ?? 1;
     this.attackAnimUntil = 0;
     this.hitFlashUntil = 0;
   }

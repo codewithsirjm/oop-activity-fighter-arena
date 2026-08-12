@@ -1,40 +1,37 @@
-# Fighter Arena — Student Starter (Guided OOP Mode)
+# Fighter Arena — Student Starter
 
-This version is prepared for class discussion where you **uncomment classes one by one**.
+Clone this repo for PF 101 midterm lab work.
 
 ## How to run
 
-1. Open this folder in VS Code
-2. Double-click `index.html`
-3. You will first see an overlay telling which classes are still commented out
+1. Open this folder in VS Code  
+2. Double-click `index.html`  
+3. Fight: P1 A/D + F · P2 ←/→ + L · R restart  
 
-## Enable order (important)
+All STEP classes (`Entity` → `Game`) are already enabled — the default match is Melee vs Ranged.
 
-Uncomment the full class block in this order:
+## Midterm activity
 
-1. `js/entity.js`  → `Entity`
-2. `js/fighter.js` → `Fighter`
-3. `js/melee-fighter.js` → `MeleeFighter`
-4. `js/ranged-fighter.js` → `RangedFighter`
-5. `js/arena.js` → `Arena`
-6. `js/game.js` → `Game`
+Follow **[ACTIVITY-add-characters.md](./ACTIVITY-add-characters.md)** to add your own character classes (Warrior, Witch, Dragon, etc.) using the PNG sprites in `images/characters/`.
 
-After each step: save file and refresh browser.
+The guide covers:
 
-Once all are uncommented, the game becomes playable:
-- P1: A / D move, F attack
-- P2: Left / Right move, L attack
-- R restart
+- 5-step recipe (class file → script tag → `P1_CLASS` / `P2_CLASS` in `main.js`)
+- **`artFacing`** — fix sprite direction when swapping P1/P2
+- Submit checklist and optional challenges
 
-## Why this format
+## Guided uncomment mode (optional)
 
-- Students see one class at a time
-- Easier to explain properties and methods in sequence
-- Prevents rushing into full code without understanding
+If your instructor wants you to build STEP classes from scratch, re-comment the class blocks in `js/entity.js` through `js/game.js` and uncomment one file at a time in this order:
 
-## Next activity
+1. `entity.js` → `Entity`  
+2. `fighter.js` → `Fighter`  
+3. `melee-fighter.js` → `MeleeFighter`  
+4. `ranged-fighter.js` → `RangedFighter`  
+5. `arena.js` → `Arena`  
+6. `game.js` → `Game`  
 
-After the game runs, open **[ACTIVITY-add-characters.md](./ACTIVITY-add-characters.md)** — students create OOP character classes (Warrior, Witch, Dragon, etc.) using the sprites in `images/characters/`.
+Refresh after each step. `main.js` shows an overlay listing any classes still missing.
 
 ## Files
 
@@ -42,19 +39,13 @@ After the game runs, open **[ACTIVITY-add-characters.md](./ACTIVITY-add-characte
 student-starter/
 ├── index.html
 ├── ACTIVITY-add-characters.md
-├── console-demo.js
 ├── css/style.css
 ├── images/
 │   ├── melee-fighter.png
 │   ├── ranged-fighter.png
 │   └── characters/          ← warrior, witch, knight, …
 └── js/
-    ├── entity.js
-    ├── fighter.js
-    ├── melee-fighter.js
-    ├── ranged-fighter.js
-    ├── arena.js
-    ├── game.js
-    ├── ui.js
-    └── main.js
+    ├── entity.js … game.js  ← base OOP classes
+    ├── ui.js                ← reads spritePath + artFacing
+    └── main.js              ← swap fighters here
 ```

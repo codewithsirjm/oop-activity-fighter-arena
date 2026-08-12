@@ -32,10 +32,15 @@ function setHealth(barEl, textEl, hp) {
   textEl.textContent = `${hp} HP`;
 }
 
+function shouldFlipFighter(fighter) {
+  const artFacing = fighter.artFacing ?? 1;
+  return fighter.facing !== artFacing;
+}
+
 function placeFighter(el, fighter) {
   el.style.left = `${fighter.position.x}px`;
   el.style.top = `${fighter.position.y}px`;
-  el.style.transform = fighter.facing === -1 ? 'scaleX(-1)' : 'scaleX(1)';
+  el.style.transform = shouldFlipFighter(fighter) ? 'scaleX(-1)' : 'scaleX(1)';
 
   const img = el.querySelector('img');
   if (img && fighter.spritePath && img.getAttribute('src') !== fighter.spritePath) {

@@ -61,8 +61,12 @@ if (missing.length > 0) {
   document.getElementById('restart-btn').addEventListener('click', restart);
 
   function createGame() {
-    const p1 = new MeleeFighter('Player 1', 80, P1_CONTROLS);
-    const p2 = new RangedFighter('Player 2', arenaEl.clientWidth - 140, P2_CONTROLS);
+    const margin = 80;
+    const p1 = new MeleeFighter('Player 1', margin, P1_CONTROLS);
+    const p2 = new RangedFighter('Player 2', 0, P2_CONTROLS);
+    p2.position.x = arenaEl.clientWidth - p2.width - margin;
+    p1.facing = 1;
+    p2.facing = -1;
     const arena = new Arena(arenaEl.clientWidth);
     return new Game(p1, p2, arena);
   }

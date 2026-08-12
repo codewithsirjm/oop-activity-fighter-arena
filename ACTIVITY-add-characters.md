@@ -25,7 +25,7 @@ Entity
         │     └── Dragon      ← you create these
         └── RangedFighter
               ├── Witch
-              └── Samurai     ← or invent your own branch
+              └── Assassin    ← or invent your own branch
 ```
 
 You do **not** rewrite `Game` or `Arena`. You only add character classes and choose who fights.
@@ -72,6 +72,7 @@ class Warrior extends MeleeFighter {
     // Identity
     this.name = name;
     this.spritePath = 'images/characters/warrior.png';
+    this.artFacing = -1;          // PNG art faces left (see “Facing & artFacing” below)
     this.attackStyle = 'melee';   // 'melee' or 'ranged' (for CSS animation)
     this.color = '#ef4444';
 
@@ -103,18 +104,28 @@ Order matters: a subclass must load **after** its parent class.
 
 ### Step 3 — Put the character in the match (`js/main.js`)
 
-Find `createGame()` and swap constructors:
+At the top of `main.js`, declare which classes fight. Then wire them in `createGame()`:
 
 ```js
+const P1_CLASS = Warrior;
+const P2_CLASS = RangedFighter; // swap to Witch once you build it
+
 function createGame() {
-  const p1 = new Warrior('Warrior', 80, P1_CONTROLS);
-  const p2 = new RangedFighter('Player 2', arenaEl.clientWidth - 140, P2_CONTROLS);
+  const margin = 80;
+  const p1 = new P1_CLASS('Warrior', margin, P1_CONTROLS);
+  const p2 = new P2_CLASS('Player 2', 0, P2_CONTROLS);
+  p2.position.x = arenaEl.clientWidth - p2.width - margin;
+
+  // Face each other at spawn (works no matter which class is P1 or P2)
+  p1.facing = 1;
+  p2.facing = -1;
+
   const arena = new Arena(arenaEl.clientWidth);
   return new Game(p1, p2, arena);
 }
 ```
 
-Save → refresh browser. Player 1 should now look and fight like a Warrior.
+Save → hard refresh (`Ctrl+Shift+R`). Player 1 should look and fight like a Warrior.
 
 ### Step 4 — Update the HUD labels (optional but nice)
 
@@ -128,7 +139,39 @@ In `index.html`, change the panel labels so they match:
 
 ### Step 5 — Repeat for more characters
 
-Copy the recipe for Witch, Dragon, Samurai, etc. Each character = **one file** + **one `<script>` tag** + **choose it in `createGame()`**.
+Copy the recipe for Witch, Dragon, Samurai, etc. Each character = **one file** + **one `<script>` tag** + **pick it in `P1_CLASS` / `P2_CLASS`**.
+
+---
+
+## Facing & `artFacing` (read this once)
+
+At spawn, P1 faces **right** and P2 faces **left** so they look at each other. Movement updates `facing` when a fighter walks.
+
+Each PNG also has a **default direction baked into the art**. That is separate from gameplay facing:
+
+| Property | Who sets it | Meaning |
+|---|---|---|
+| `facing` | `Game` / movement | Which way the fighter should look in the arena (`1` = right, `-1` = left) |
+| `artFacing` | Your character class | Which way the PNG art faces **before** any flip (`1` = right, `-1` = left) |
+
+The UI flips the sprite when `facing !== artFacing`. That means **any character works as P1 or P2** — just change `P1_CLASS` / `P2_CLASS`.
+
+### Which `artFacing` for each PNG?
+
+| PNG | `artFacing` | Notes |
+|---|---|---|
+| `warrior.png` | `-1` | Art faces left |
+| `witch.png` | `-1` | Art faces left |
+| `samurai.png`, `king.png`, `martial-hero.png` | `1` | Art faces right — default, nothing extra |
+| `knight.png`, `assassin.png` | `1` | Usually fine with default |
+
+Example in your constructor:
+
+```js
+this.artFacing = -1; // only when your PNG faces left
+```
+
+If a fighter looks away from their opponent after spawn, check this table first.
 
 ---
 
@@ -136,15 +179,15 @@ Copy the recipe for Witch, Dragon, Samurai, etc. Each character = **one file** +
 
 Use these as a starting balance. Change them — that is part of the activity.
 
-| Class | Extends | Sprite | Speed | Range | Damage | Flavor |
-|---|---|---|---|---|---|---|
-| **Warrior** | `MeleeFighter` | `warrior.png` | 5 | 75 | 18 | Slow, strong |
-| **Knight** | `MeleeFighter` | `knight.png` | 4 | 70 | 16 | Tanky feel (see Challenge B) |
-| **Witch** | `RangedFighter` | `witch.png` | 4 | 160 | 12 | Long range, soft |
-| **Samurai** | `MeleeFighter` | `samurai.png` | 7 | 65 | 14 | Fast glass cannon |
-| **Assassin** | `MeleeFighter` | `assassin.png` | 8 | 55 | 20 | Short range, high damage |
-| **Dragon** | `MeleeFighter` | any | 3 | 90 | 22 | Slow boss energy |
-| **King** | `MeleeFighter` | `king.png` | 5 | 80 | 15 | Balanced |
+| Class | Extends | Sprite | `artFacing` | Speed | Range | Damage | Flavor |
+|---|---|---|---|---|---|---|---|
+| **Warrior** | `MeleeFighter` | `warrior.png` | `-1` | 5 | 75 | 18 | Slow, strong |
+| **Knight** | `MeleeFighter` | `knight.png` | `1` | 4 | 70 | 16 | Tanky feel (see Challenge B) |
+| **Witch** | `RangedFighter` | `witch.png` | `-1` | 4 | 160 | 12 | Long range, soft |
+| **Samurai** | `MeleeFighter` | `samurai.png` | `1` | 7 | 65 | 14 | Fast glass cannon |
+| **Assassin** | `MeleeFighter` | `assassin.png` | `1` | 8 | 55 | 20 | Short range, high damage |
+| **Dragon** | `MeleeFighter` | any | `1` or `-1` | 3 | 90 | 22 | Match the PNG you pick |
+| **King** | `MeleeFighter` | `king.png` | `1` | 5 | 80 | 15 | Balanced |
 
 ### Example: Witch (ranged subclass)
 
@@ -156,6 +199,7 @@ class Witch extends RangedFighter {
     super(name, x, controls);
     this.name = name;
     this.spritePath = 'images/characters/witch.png';
+    this.artFacing = -1;
     this.attackStyle = 'ranged';
     this.color = '#a855f7';
     this.speed = 4;
@@ -177,6 +221,7 @@ class Dragon extends MeleeFighter {
     super(name, x, controls);
     this.name = name;
     this.spritePath = 'images/characters/warrior.png'; // reuse art; stats make it a dragon
+    this.artFacing = -1;
     this.attackStyle = 'melee';
     this.color = '#dc2626';
     this.speed = 3;
@@ -212,16 +257,18 @@ Complete **at least 3** original character classes.
 - [ ] Created 3+ files under `js/` (e.g. `warrior.js`, `witch.js`, `dragon.js`)
 - [ ] Each class `extends` `MeleeFighter` or `RangedFighter` (or `Fighter` if you write your own `attack`)
 - [ ] Each sets `spritePath`, `speed`, `attackRange`, `attackDamage`
+- [ ] Left-facing PNGs (`warrior.png`, `witch.png`) set `artFacing = -1`
 - [ ] Each is registered with `globalThis.YourClass = YourClass`
 - [ ] Scripts are included in `index.html` in the correct order
-- [ ] `createGame()` uses two of your characters
+- [ ] `P1_CLASS` / `P2_CLASS` (or `createGame()`) uses two of your characters
+- [ ] `createGame()` sets `p1.facing = 1` and `p2.facing = -1`
 - [ ] Match is playable after refresh
 
 **Demo pair suggestion:** `Warrior` vs `Witch`
 
 ```js
-const p1 = new Warrior('Warrior', 80, P1_CONTROLS);
-const p2 = new Witch('Witch', arenaEl.clientWidth - 140, P2_CONTROLS);
+const P1_CLASS = Warrior;
+const P2_CLASS = Witch;
 ```
 
 ---
@@ -230,18 +277,14 @@ const p2 = new Witch('Witch', arenaEl.clientWidth - 140, P2_CONTROLS);
 
 ### A — Character select (easy)
 
-At the top of `main.js`, pick classes with variables:
+At the top of `main.js`, pick classes with variables — then use the same `createGame()` from Step 3:
 
 ```js
 const P1_CLASS = Warrior;
 const P2_CLASS = Witch;
-
-function createGame() {
-  const p1 = new P1_CLASS('P1', 80, P1_CONTROLS);
-  const p2 = new P2_CLASS('P2', arenaEl.clientWidth - 140, P2_CONTROLS);
-  return new Game(p1, p2, new Arena(arenaEl.clientWidth));
-}
 ```
+
+Swap `P1_CLASS` and `P2_CLASS` to try Witch as P1, Warrior as P2, etc. Facing still works because of `artFacing`.
 
 ### B — Extra health (medium)
 
@@ -271,6 +314,8 @@ takeDamage(amount) {
 | Blank / missing character | Wrong `spritePath` spelling or file not under `images/characters/` |
 | `Warrior is not defined` | Forgot `<script src="js/warrior.js">` or put it **before** `melee-fighter.js` |
 | Character looks like old fighter | Hard-refresh (`Ctrl+Shift+R`). Confirm `spritePath` is set in the class |
+| Fighter faces away from opponent | Set `artFacing` — see table in **Facing & artFacing** (`-1` for `warrior.png` / `witch.png`) |
+| P2 stuck at the edge / off-screen | Use `p2.position.x = arenaEl.clientWidth - p2.width - margin` in `createGame()` |
 | Attack does nothing | Range too short, or you overrode `attack()` and forgot `target.takeDamage(...)` |
 | Both players same color glow | Normal for now — color is mostly for identity; focus on stats/sprites |
 
@@ -278,8 +323,9 @@ takeDamage(amount) {
 
 ## How the UI finds your sprite
 
-`js/ui.js` reads `fighter.spritePath` every frame and updates the `<img>`.  
-That means: **the class owns the look**. You should not need to edit image paths in `index.html` once `spritePath` is set.
+`js/ui.js` reads `fighter.spritePath` each frame and updates the `<img>` inside each fighter div. It also flips the sprite when `facing !== artFacing`.
+
+That means: **the class owns the look**. Set `spritePath` (and `artFacing` when needed) in your character file — you should not need to edit image paths in `index.html` once your class is wired up.
 
 `attackStyle` should be `'melee'` or `'ranged'` so the correct attack animation CSS class is applied.
 
